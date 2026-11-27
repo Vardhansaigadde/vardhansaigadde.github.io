@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gadde Vardhan Sai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a launch-event poster for one engineer, loud up top, each product shown like a keynote slide
+   IDEA a product keynote: the person on stage, then six products, each in its own brand colours on its own stage
+   PICTURE cut-out portrait on a big tangerine disc at right with sticker notes; real screenshots in device frames
+   COLOUR bone ground, ink, tangerine accent (complements his blue shirt); each project band wears its app's palette
+   TYPE Archivo Expanded 800 display + Inter text + JetBrains Mono for small technical labels
+   LAYOUT laptop: name and pitch left, portrait right; bands alternate screenshot side; phone: title, portrait, text, stacked bands */
+:root{color-scheme:light;--bone:#f3f0ea;--ink:#121212;--soft:#5f5b55;--line:#dcd6cc;--tang:#ff5b1f;--tang2:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0}
+img{max-width:100%;height:auto;display:block}
+.x{font-family:Archivo,"Arial Black",Impact,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:1.5px solid var(--ink);background:var(--ink);color:var(--bone);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:2.5px solid var(--tang);outline-offset:3px}
+nav{padding:20px 0}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:-.03em;margin-right:auto}
+.logo i{font-style:normal;color:var(--tang)}
+.nl{display:flex;gap:26px;font-weight:500;font-size:15px}
+.nl a:hover{color:var(--tang)}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3vw,48px);align-items:center;min-height:clamp(560px,48vw,690px)}
+.pitch{padding:clamp(20px,3vw,40px) 0 clamp(36px,4vw,64px)}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;font-weight:500;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#1b9a55;box-shadow:0 0 0 4px #d9f1e3}
+.hero h1{font-size:clamp(46px,6.6vw,96px)}
+.hero h1 span{color:var(--tang)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:31em;margin-top:22px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.figs{display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.figs div{font-size:13.5px;color:var(--soft);line-height:1.35}
+.figs b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(28px,2.8vw,38px);letter-spacing:-.03em;color:var(--ink);line-height:1.05}
+.stage{display:flex;justify-content:center;padding:24px 0 56px}
+.pic{position:relative;width:min(100%,420px)}
+.back{position:absolute;inset:0;border-radius:999px 999px 28px 28px;background:var(--tang);transform:translate(22px,22px)}
+.frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 60px -32px rgba(0,0,0,.5);background:#cfd3c8}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.stk{position:absolute;z-index:2;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:600;line-height:1.3;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.stk small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.stk .em{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}
+.s1{left:-13%;top:62%;transform:rotate(-4deg)}
+.s2{right:-16%;top:9%;transform:rotate(3deg)}
+.s3{right:-14%;bottom:12%;transform:rotate(-2deg)}
+.marq{background:var(--ink);color:var(--bone);overflow:hidden;padding:18px 0;border-block:1.5px solid var(--ink)}
+.track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.track span{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;padding:0 22px;display:flex;align-items:center;gap:44px;white-space:nowrap}
+.track span:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--tang)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.head{padding:clamp(56px,7vw,104px) 0 clamp(28px,3vw,44px)}
+.head .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head h2{font-size:clamp(40px,5.4vw,76px)}
+.head p{color:var(--soft);max-width:24em;font-size:17px}
+.band{background:var(--b);color:var(--t);padding:clamp(48px,6vw,96px) 0;overflow:hidden}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,5vw,80px);align-items:center}
+.case.rev .vis{order:-1}
+.kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:500;margin-bottom:16px}
+.kick span{border:1.5px solid currentColor;border-radius:999px;padding:3px 12px;opacity:.9}
+.kick .live{background:var(--a);border-color:var(--a);color:var(--on);opacity:1}
+.case h2{font-size:clamp(44px,6vw,86px)}
+.case .one{font-size:clamp(17px,1.5vw,19px);line-height:1.55;margin-top:18px;color:var(--s);max-width:32em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:18px;margin-top:28px;padding-top:20px;border-top:1.5px solid color-mix(in srgb,var(--t) 22%,transparent)}
+.stats div{font-size:13.5px;color:var(--s);line-height:1.35}
+.stats b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.03em;color:var(--a2,var(--t));line-height:1.05;white-space:nowrap;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.tags span{font-size:13px;padding:4px 11px;border-radius:8px;background:color-mix(in srgb,var(--t) 9%,transparent);white-space:nowrap}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.acts a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;border:1.5px solid var(--t);transition:transform .2s}
+.acts a:first-child{background:var(--t);color:var(--b)}
+.acts a:hover{transform:translateY(-2px)}
+.vis{position:relative;display:flex;justify-content:center;align-items:center}
+.browser{width:100%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08)}
+.bbar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#ecebe7;font:12px "JetBrains Mono",monospace;color:#6b6760}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#d1cec7}
+.bbar i:nth-child(1){background:#ff6058}.bbar i:nth-child(2){background:#ffbd2e}.bbar i:nth-child(3){background:#28c940}
+.bbar em{font-style:normal;margin:0 auto;padding:3px 14px;background:#fff;border-radius:6px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dark .bbar{background:#1c1d22;color:#9a9ca6}.dark .bbar em{background:#2a2b31}
+.phone{width:min(300px,72%);border-radius:46px;padding:11px;background:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 2px #2a2a2a;position:relative;transform:rotate(-3deg)}
+.phone img{border-radius:36px;width:100%;aspect-ratio:750/1624;object-fit:cover;object-position:top}
+.phone:before{content:"";position:absolute;top:17px;left:50%;width:62px;height:17px;border-radius:20px;background:#111;transform:translateX(-50%);z-index:1}
+.float{position:absolute;background:#fff;color:#151515;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45);font-size:13.5px;line-height:1.35;font-weight:600;z-index:2}
+.float small{display:block;font-weight:400;color:#6b6760;font-size:12px}
+.float .big{font:600 24px "JetBrains Mono",monospace;letter-spacing:.12em}
+.pp{--b:#111111;--t:#f4efe8;--s:#b9b2a8;--a:#ff5b1f;--a2:#ff7a42;--on:#111}
+.ppv{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;width:100%}
+.mph{background:#1c1c1c;border-radius:34px;padding:14px 12px;display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.4;box-shadow:inset 0 0 0 2px #333,0 30px 60px -30px #000;transform:rotate(-3deg)}
+.mph .nt{width:60px;height:5px;border-radius:9px;background:#3a3a3a;margin:2px auto 4px}
+.bub{background:#2a2a2a;color:#e9e4dc;border-radius:14px 14px 14px 4px;padding:8px 11px}
+.bub.me2{background:#ff5b1f;color:#111;border-radius:14px 14px 4px 14px;align-self:flex-end;font-weight:500}
+.ask{border:1.5px solid #ffb547;background:#2b2115;border-radius:14px;padding:9px 11px;color:#f4efe8}
+.ask b{display:block;color:#ffb547;font-size:12px}
+.yn{display:flex;gap:6px;margin-top:8px}
+.yn span{flex:1;text-align:center;border-radius:8px;padding:4px 0;font-weight:600;font-size:12px;background:#3a3a3a}
+.yn span:first-child{background:#f4efe8;color:#111}
+.tpad{height:64px;border-radius:14px;background:#262626;display:grid;place-items:center;color:#8d867c;font-size:12px}
+.micb{width:40px;height:40px;border-radius:50%;background:#ff5b1f;display:grid;place-items:center;margin:2px auto 0;color:#111}
+.lap .scr{background:#1a1a1a;border:2px solid #333;border-radius:14px 14px 0 0;padding:14px;display:grid;gap:9px;font:12.5px "JetBrains Mono",monospace;color:#b9b2a8}
+.lap .base{height:12px;margin:0 -6%;background:#2d2d2d;border-radius:0 0 14px 14px}
+.row{display:flex;justify-content:space-between;gap:8px;background:#232323;border-radius:8px;padding:8px 10px}
+.row b{color:#f4efe8;font-weight:500}
+.ok{color:#5ad38f}.wt{color:#ffb547}
+.wave{display:flex;gap:3px;align-items:center}
+.wave i{width:3px;border-radius:2px;background:#ff5b1f}
+.fit{--b:#f6f1e7;--t:#1d1c19;--s:#5f5a50;--a:#1f8a5b;--a2:#1f8a5b;--on:#fff}
+.cf{--b:#c2410c;--t:#fff7f0;--s:#ffd9c2;--a:#fff7f0;--a2:#fff7f0;--on:#c2410c}
+.ms{--b:#efe8db;--t:#1d1a16;--s:#5d554a;--a:#b8262b;--a2:#b8262b;--on:#fff}
+.gh{--b:#231050;--t:#fff;--s:#c9bdf0;--a:#ffc43d;--a2:#ffc43d;--on:#231050;background:radial-gradient(90% 70% at 80% 30%,#3d1a86 0%,#231050 60%)}
+.om{--b:#0b0d12;--t:#eef0f7;--s:#9ba3b8;--a:#5b7cfa;--a2:#8aa2ff;--on:#fff;background:radial-gradient(70% 60% at 75% 40%,#141a2e 0%,#0b0d12 65%)}
+.duo{display:flex;gap:4%;justify-content:center;align-items:center;width:100%}
+.about{padding:clamp(56px,7vw,104px) 0}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px)}
+.about h2{font-size:clamp(40px,5vw,70px)}
+.about .txt{font-size:18px;color:var(--soft);margin-top:20px;max-width:30em}
+.edu{margin-top:30px;background:var(--ink);color:var(--bone);border-radius:22px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end}
+.edu small{grid-column:1/-1;font-size:13px;color:#b9b2a8}
+.edu h3{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;line-height:1.05}
+.edu p{color:#cfc8bd;font-size:15px;margin-top:6px}
+.cg{text-align:right}
+.cg b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(44px,4.6vw,60px);color:var(--tang);letter-spacing:-.04em;line-height:1}
+.cg span{font-size:13px;color:#b9b2a8}
+.skills{display:grid;gap:0}
+.sk{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1.5px solid var(--line)}
+.sk:last-child{border-bottom:1.5px solid var(--line)}
+.sk h3{font-size:15px;font-weight:600}
+.sk div{display:flex;flex-wrap:wrap;gap:7px}
+.sk span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:14px;white-space:nowrap}
+.contact{background:var(--tang);color:var(--ink);padding:clamp(56px,7vw,110px) 0 0;overflow:hidden}
+.contact h2{font-size:clamp(48px,8.4vw,128px);letter-spacing:-.045em}
+.contact .wrap>p{font-size:clamp(17px,1.6vw,20px);max-width:30em;margin-top:20px}
+.mail{display:inline-flex;align-items:center;gap:14px;margin-top:34px;font-family:Archivo,sans-serif;font-stretch:110%;font-weight:700;font-size:clamp(22px,3.2vw,44px);letter-spacing:-.03em;border-bottom:3px solid var(--ink);padding-bottom:6px;overflow-wrap:anywhere}
+.contact .cta .btn{background:var(--ink);color:var(--bone)}
+.contact .cta .btn.ghost{background:transparent;color:var(--ink)}
+footer{margin-top:clamp(56px,6vw,90px);border-top:1.5px solid var(--ink);padding:20px 0 26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:500}
+@media(max-width:900px){.hero>.wrap{grid-template-columns:minmax(0,1fr);min-height:0}.pitch{padding-bottom:8px}.stage{padding:16px 0 48px}.pic{width:min(74vw,380px)}.case,.case.rev{grid-template-columns:minmax(0,1fr)}.case .vis,.case.rev .vis{order:2}.about .wrap{grid-template-columns:minmax(0,1fr)}.nl{display:none}}
+@media(max-width:600px){.s1{left:-9%;top:58%}.s2{right:-10%;top:3%}.s3{right:-10%;bottom:3%}.stk{font-size:12.5px;padding:8px 11px}.stk .em{width:28px;height:28px}.ppv{grid-template-columns:minmax(0,1fr)}.lap{display:none}.mph{max-width:280px;margin:0 auto}.sk{grid-template-columns:minmax(0,1fr);gap:10px}.duo .float{display:none}.phone{width:min(260px,78%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.btn,.acts a{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1.2-2.7 2.6-2.7s2.4 1 2.4 2.7V17"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+<nav><div class="wrap">
+<a class="logo" href="#top">Vardhan<i>.</i></a>
+<div class="nl"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<a class="btn" href="#contact">Let's talk <svg class="i"><use href="#arr"/></svg></a>
+</div></nav>
+<div class="wrap">
+<div class="pitch">
+<div class="pill"><span class="dot"></span>Open to software and AI internships</div>
+<h1 class="x">Gadde Vardhan Sai<span>.</span></h1>
+<p class="lead">I build <b>AI agents and full-stack apps that people actually use</b>: a phone that drives a laptop with local AI, a resume checker students rely on, and a canteen ordering system on trial in a real college canteen.</p>
+<div class="cta"><a class="btn" href="#work">See my work <svg class="i"><use href="#arr"/></svg></a><a class="btn ghost" href="https://github.com/Vardhansaigadde"><svg class="i"><use href="#gh"/></svg>GitHub</a></div>
+<div class="figs"><div><b>6</b>products shipped</div><div><b>5</b>live right now</div><div><b id="tests">1,136</b>automated tests</div><div><b>9.0</b>CGPA</div></div>
+</div>
+<div class="stage">
+<div class="pic">
+<div class="back" aria-hidden="true"></div>
+<div class="frame"><img src="me2.webp" alt="Gadde Vardhan Sai in a blue shirt in front of a flowering bush" width="1000" height="1250"></div>
+<div class="stk s1"><span class="em" style="background:#111"><svg class="i"><use href="#mic"/></svg></span><span>AI agent in Telugu + English<small>PocketPilot v6.0</small></span></div>
+<div class="stk s2"><span class="em" style="background:#c2410c"><svg class="i"><use href="#cup"/></svg></span><span>Live in a real canteen<small>Campus Food</small></span></div>
+<div class="stk s3"><span class="em" style="background:#1f8a5b"><svg class="i"><use href="#cap"/></svg></span><span>Aditya University<small>B.Tech · 2024 – 2028</small></span></div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="head" id="work"><div class="wrap"><h2 class="x">Selected work</h2><p>Six products, five live. Every one is real and open: try them, then read the code.</p></div></section>
+
+<section class="band pp"><div class="wrap case">
+<div>
+<div class="kick"><span class="live">v6.0 released</span><span>AI agent</span><span>Windows + Android</span></div>
+<h2 class="x">PocketPilot</h2>
+<p class="one">Turns your phone into a touchpad, keyboard and voice assistant for your Windows laptop. Free local AI does the work and asks your approval before any risky action, in English and Telugu.</p>
+<div class="stats"><div><b>95%</b>success on 57 real tasks</div><div><b>97%</b>AI intent accuracy</div><div><b>594</b>automated tests</div><div><b>₹0</b>running cost</div></div>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>WebSockets</span><span>Pydantic</span><span>Ollama · Qwen3</span><span>Whisper</span><span>Windows UI Automation</span><span>Flutter</span><span>MCP</span><span>pytest</span></div>
+<div class="acts"><a href="https://github.com/Vardhansaigadde/PocketPilot/releases/tag/v6.0"><svg class="i"><use href="#dl"/></svg>Download v6.0</a><a href="https://github.com/Vardhansaigadde/PocketPilot"><svg class="i"><use href="#gh"/></svg>Code</a></div>
+</div>
+<div class="vis"><div class="ppv" aria-hidden="true">
+<div class="mph"><div class="nt"></div>
+<div class="bub me2">Chrome open chesi lo-fi music play cheyyi</div>
+<div class="bub">Opening Chrome and playing lo-fi music.</div>
+<div class="ask"><b>Needs your approval</b>Close 3 apps with unsaved work?<div class="yn"><span>Approve</span><span>Deny</span></div></div>
+<div class="tpad">Touchpad</div>
+<div class="micb"><svg class="i"><use href="#mic"/></svg></div>
+</div>
+<div class="lap"><div class="scr">
+<div class="row"><span><b>PocketPilot</b> · connected</span><span>Qwen3 · local</span></div>
+<div class="row"><span>heard: Telugu</span><span class="wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i><i style="height:19px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:10px"></i></span></div>
+<div class="row"><span>open_app("chrome")</span><span class="ok">done</span></div>
+<div class="row"><span>play("lo-fi music")</span><span class="ok">done</span></div>
+<div class="row"><span>close_apps(3)</span><span class="wt">needs approval</span></div>
+</div><div class="base"></div></div>
+</div></div>
+</div></section>
+
+<section class="band fit"><div class="wrap case rev">
+<div>
+<div class="kick"><span class="live">Live</span><span>AI · career tool</span></div>
+<h2 class="x">FitLens</h2>
+<p class="one">Scores a student's resume against a job description, finds what's missing, and makes a fixed copy of their own Word resume with every change shown, to keep or undo.</p>
+<div class="stats"><div><b>342</b>automated tests</div><div><b>Free</b>for Indian students and freshers</div><div><b>0</b>resumes sent to outside AI</div></div>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>scikit-learn</span><span>React</span><span>Vite</span><span>Supabase</span><span>Render</span><span>Vercel</span></div>
+<div class="acts"><a href="https://resumefitlens.vercel.app"><svg class="i"><use href="#ext"/></svg>Try it live</a><a href="https://github.com/Vardhansaigadde/AI-RESUME-ANALYZER"><svg class="i"><use href="#gh"/></svg>Code</a></div>
+</div>
+<div class="vis"><div class="browser"><div class="bbar"><i></i><i></i><i></i><em>resumefitlens.vercel.app</em></div><img src="fitlens.webp" alt="FitLens home page showing a resume match score of 78, strong fit" width="1200" height="630"></div></div>
+</div></section>
+
+<section class="band cf"><div class="wrap case">
+<div>
+<div class="kick"><span class="live">Live trial</span><span>Full-stack · microservices</span></div>
+<h2 class="x">Campus Food</h2>
+<p class="one">Students pre-order canteen food from their phone and collect it with an OTP or QR code instead of queueing. The owner runs orders, menu, deliveries and daily reviews live.</p>
+<div class="stats"><div><b>6</b>Spring Boot microservices</div><div><b>₹0</b>to build and host</div><div><b>1</b>real college canteen on trial</div></div>
+<div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Spring Cloud</span><span>Resilience4j</span><span>JWT</span><span>MySQL</span><span>React 19</span><span>Tailwind</span><span>PWA</span><span>Web Push</span><span>Docker</span><span>Azure</span></div>
+<div class="acts"><a href="https://campusfoods.duckdns.org"><svg class="i"><use href="#ext"/></svg>Open the app</a><a href="https://github.com/Vardhansaigadde/campus-food-ordering-system"><svg class="i"><use href="#gh"/></svg>Code</a></div>
+</div>
+<div class="vis duo">
+<div class="phone"><img src="campus.webp" alt="Campus Food student home screen listing campus canteens" width="750" height="1624"></div>
+<div class="float" style="left:2%;bottom:14%;transform:rotate(-4deg)"><small>Collect at the counter with</small>Order ID + OTP</div>
+<div class="float" style="right:0;top:14%;transform:rotate(3deg)"><small>Owner dashboard</small>Live order updates</div>
+</div>
+</div></section>
+
+<section class="band ms"><div class="wrap case rev">
+<div>
+<div class="kick"><span class="live">Live</span><span>Mobile web app · PWA</span></div>
+<h2 class="x">Aditya Mess</h2>
+<p class="one">Hostel students see today's, this week's and past mess menus and rate each dish. Mess staff update the menu, post notices and send phone alerts from their own phones.</p>
+<div class="stats"><div><b>₹0</b>per month to run</div><div><b>66</b>automated security tests</div><div><b>~95 KB</b>app download</div></div>
+<div class="tags"><span>React 19</span><span>Vite</span><span>Firebase Auth</span><span>Firestore</span><span>Cloud Messaging</span><span>Security Rules</span><span>Cloudflare Workers</span><span>Works offline</span></div>
+<div class="acts"><a href="https://aditya-mess.web.app"><svg class="i"><use href="#ext"/></svg>Open the app</a></div>
+</div>
+<div class="vis duo">
+<div class="phone" style="transform:rotate(3deg)"><img src="mess.webp" alt="Aditya Hostel Mess app showing Friday's dinner menu" width="750" height="1624"></div>
+<div class="float" style="left:0;top:20%;transform:rotate(-3deg)"><small>Students rate</small>every dish <span style="color:#b8262b">★</span></div>
+<div class="float" style="right:2%;bottom:16%;transform:rotate(3deg)"><small>Staff send</small>phone alerts</div>
+</div>
+</div></section>
+
+<section class="band gh"><div class="wrap case">
+<div>
+<div class="kick"><span class="live">Live</span><span>Real-time multiplayer</span></div>
+<h2 class="x">GameHub</h2>
+<p class="one">Friends in different places join one room with a 4-letter code and play 24 party games together, from Housie and Ludo to Hand Cricket and Imposter. No sign-up.</p>
+<div class="stats"><div><b>24</b>games + 7 typing modes</div><div><b>2–8</b>players per room</div><div><b>134</b>automated tests</div></div>
+<div class="tags"><span>Node.js</span><span>Express</span><span>Socket.IO</span><span>HTML5 Canvas</span><span>CSS animation</span><span>PWA</span><span>Render</span></div>
+<div class="acts"><a href="https://gamehub-24.onrender.com"><svg class="i"><use href="#ext"/></svg>Play now</a><a href="https://github.com/Vardhansaigadde/GameHub"><svg class="i"><use href="#gh"/></svg>Code</a></div>
+</div>
+<div class="vis"><div class="browser dark"><div class="bbar"><i></i><i></i><i></i><em>gamehub-24.onrender.com</em></div><img src="gamehub.webp" alt="GameHub home page with drawing and party games" width="1400" height="875"></div></div>
+</div></section>
+
+<section class="band om"><div class="wrap case rev">
+<div>
+<div class="kick"><span class="live">Live</span><span>WebRTC · classroom tool</span></div>
+<h2 class="x">OmniScreen</h2>
+<p class="one">Many laptops share their screens at once and the host watches them all live in one grid, with click-to-enlarge, attendance export and "show to everyone".</p>
+<div class="stats"><div><b>100</b>people per room</div><div><b>50+</b>screens stay light with simulcast</div><div><b>₹0</b>on free tiers</div></div>
+<div class="tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind</span><span>LiveKit WebRTC</span><span>Vercel</span></div>
+<div class="acts"><a href="https://omniscreen.vercel.app"><svg class="i"><use href="#ext"/></svg>Open the app</a><a href="https://github.com/Vardhansaigadde/multi-screen-sharing-project"><svg class="i"><use href="#gh"/></svg>Code</a></div>
+</div>
+<div class="vis"><div class="browser dark"><div class="bbar"><i></i><i></i><i></i><em>omniscreen.vercel.app</em></div><img src="omni.webp" alt="OmniScreen start page to host or join a screen-sharing session" width="1362" height="867"></div></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+<div>
+<h2 class="x">About me</h2>
+<p class="txt">I'm a B.Tech student who likes shipping things more than talking about them. I pick problems I see around me, like canteen queues, mess menus and resume rejections, then build, test and host the fix on free tools.</p>
+<div class="edu"><small>Education</small><div><h3>Aditya University</h3><p>B.Tech · 2024 – 2028</p></div><div class="cg"><b>9.0</b><span>CGPA</span></div></div>
+</div>
+<div class="skills" id="skills"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2 class="x">Let's build something.</h2>
+<p>Hiring for a software or AI internship, or have an idea worth building? Email me and I'll reply within a day.</p>
+<a class="mail" href="mailto:vardhansaigadde@gmail.com" id="mail">vardhansaigadde@gmail.com</a>
+<div class="cta"><button class="btn" type="button" id="copy"><svg class="i"><use href="#mail"/></svg><span>Copy email</span></button><a class="btn ghost" href="https://www.linkedin.com/in/vardhan-sai-gadde-882162333"><svg class="i"><use href="#in"/></svg>LinkedIn</a><a class="btn ghost" href="https://github.com/Vardhansaigadde"><svg class="i"><use href="#gh"/></svg>GitHub</a></div>
+<footer><span>© 2026 Gadde Vardhan Sai</span><span>Aditya University, Andhra Pradesh, India</span></footer>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=['Python','FastAPI','Java · Spring Boot','React','Next.js','Flutter','Ollama','Whisper','WebSockets','Firebase','Docker','Azure','LiveKit','scikit-learn','MCP'];
+const one=M.map(m=>'<span>'+esc(m)+'</span>').join('');
+document.getElementById('track').innerHTML=one+one;
+const S=[['Languages',['Python','Java','TypeScript','JavaScript','SQL']],['AI and ML',['Ollama · Qwen3','Whisper','scikit-learn','MCP','AI agents']],['Backend',['FastAPI','Spring Boot','Spring Cloud','Node.js','WebSockets','Socket.IO']],['Frontend and mobile',['React','Next.js','Flutter','Tailwind','PWA']],['Cloud and data',['Firebase','Supabase','MySQL','PostgreSQL','Docker','Azure','Vercel']],['Quality',['pytest','Automated testing','Security rules','JWT']]];
+document.getElementById('skills').innerHTML=S.map(g=>'<div class="sk"><h3>'+esc(g[0])+'</h3><div>'+g[1].map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div>').join('');
+document.getElementById('tests').textContent=[594,342,66,134].reduce((a,b)=>a+b,0).toLocaleString('en-IN');
+const b=document.getElementById('copy'),lab=b.querySelector('span');
+b.addEventListener('click',()=>{const m=document.getElementById('mail').textContent;try{navigator.clipboard.writeText(m).then(()=>{lab.textContent='Copied';setTimeout(()=>lab.textContent='Copy email',1600)},()=>{lab.textContent='Select the email above'})}catch(e){lab.textContent='Select the email above'}});
+}
+</script>
+</body>
+</html>
